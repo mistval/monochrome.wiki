@@ -6,7 +6,9 @@ To run a bot, you must first create a bot account. You can do that by [creating 
 
 ### 2. Cloning the demo repo
 
-The easiest way to get started with monochrome is to clone the demo repo: ```git clone https://github.com/mistval/monochrome-demo```
+The easiest way to get started with monochrome is to clone the demo repo:
+
+```git clone https://github.com/mistval/monochrome-demo```
 
 ### 3. Getting your bot online
 
