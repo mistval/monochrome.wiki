@@ -64,7 +64,7 @@ You might consider having separate commands like bot!translategerman, bot!transl
 
 Here is how command extensions can be used in this scenario to respond to both bot!translategerman and bot!translatefrench:
 
-```
+```js
 module.exports = {
   commandAliases: ['translate'],
   uniqueId: 'translate',
