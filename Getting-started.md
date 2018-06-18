@@ -6,13 +6,13 @@ To run a bot, you must first create a bot account. You can do that by [creating 
 
 ### 2. Cloning the demo repo
 
-The easiest way to get started with monochrome is to clone the demo repo:
+The easiest way to get started with monochrome is to clone the demo repo. It is a fully functioning bot and all you need to do to get it online is add your bot token and run it. You can then remove the example commands that you don't want, and write your own commands.
 
 ```git clone https://github.com/mistval/monochrome-demo```
 
 ### 3. Getting your bot online
 
-Once you have cloned the demo repo, add your bot token to **config.js** and run ```npm ./``` to start the bot.
+Once you have cloned the demo repo, open the **bot.js** file and add your bot token to the constructor arguments. Then run ```npm ./``` to start the bot.
 
 ### 4. Adding your bot to your server
 
