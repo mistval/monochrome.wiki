@@ -48,9 +48,9 @@ module.exports = {
 
 ### What to return from a command
 
-A command is not required to return anything. But if possible, you should return a promise that represents final fulfillment status of the command. If you return a promise, monochrome will check whether it fulfills or rejects, and will log any rejection error. It will also automatically send an error message to the user, if appropriate.
+A command is not required to return anything. But if possible, you should return a promise that represents the final fulfillment status of the command. If you return a promise, monochrome will check whether it fulfills or rejects, and will log any rejection error. It will also automatically send an error message to the user, if appropriate.
 
-As an example, note how the above **Hello World** command returns the result of ```bot.createMessage(msg.channel.id, 'Hello World!')```. The result of the createMessage function is a promise that fulfills if the message is successfully sent to Discord, or rejects if it does not (for example if there's a timeout, or if the bot doesn't have permission to send messages in that channel). By returning that promise, we take full advantage of monochrome's automatic error handling and logging.
+As an example, note how the above **Hello World** command returns the result of ```bot.createMessage(msg.channel.id, 'Hello World!')```. The result of the createMessage function is a promise that fulfills if the message is successfully sent to Discord, or rejects if it is not (for example if there's a timeout, or if the bot doesn't have permission to send messages in that channel). By returning that promise, we take full advantage of monochrome's automatic error handling and logging.
 
 If a command returns nothing (and does not throw an error), monochrome assumes that it executed successfully.
 
