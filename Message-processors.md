@@ -24,7 +24,8 @@ module.exports = {
       return false; // Since we are not interested in this message, return false.
     }
   }
-};```
+};
+```
 
 ### What to return from a message processor
 
