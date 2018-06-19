@@ -16,7 +16,7 @@ Example commands that are likely to be useful are:
 * settings.js
 * shutdown.js
 
-Most of these will work without additional configuration. The help.js command requires a list of commands in the order you want them to appear in the help. That list is near the top of the file.
+Most of these will work without additional configuration. The help.js command requires a list of commands in the order you want them to appear in the help. That list is near the top of the file. The about command can be completed by adding the information you want users to know about your bot.
 
 The other example commands are merely for demonstration purposes and are likely not useful to you otherwise. You can remove them simply by deleting the command file.
 
