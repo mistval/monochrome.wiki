@@ -6,9 +6,7 @@ The monochrome demo includes [message processors](https://github.com/mistval/mon
 
 ### Writing a new message processor
 
-A message processor file should look like this, and should be added to the message processors directory that you specify when you [configure monochrome](https://github.com/mistval/monochrome/wiki/Configuration). Read the comments to learn about what each option does.
-
-The below message processor reads messages and checks if they are palindromes. If a message is a palindrome, the bot replies to it. If the message is not a palindrome, the bot does nothing.
+A message processor file should look like this, and should be added to the message processors directory that you specify when you [configure monochrome](https://github.com/mistval/monochrome/wiki/Configuration). The below example message processor reads messages and checks if they are palindromes. If a message is a palindrome, the bot replies to it. If the message is not a palindrome, the bot does nothing. Read the comments to learn about how it works.
 
 ```js
 module.exports = {
