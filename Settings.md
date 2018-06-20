@@ -1,6 +1,8 @@
-This article describes how to configure and interact with settings. Settings can be changed on a per-user, per-channel, or per-server basis (by default). Settings are persisted using [node-persist](https://www.npmjs.com/package/node-persist) by default, although it's also possible to substitute your own persistent storage solution (mongo, redis, etc).
+This article describes how to configure and interact with settings. Settings are persisted using [node-persist](https://www.npmjs.com/package/node-persist) by default, although it's also possible to substitute your own persistent storage solution (mongo, redis, etc).
 
-User settings take precedence over channel settings, and channel settings take precedence over server settings.
+Settings can be changed on a per-user, per-channel, or per-server basis (by default). User settings take precedence over channel settings, and channel settings take precedence over server settings.
+
+For example, if a setting's default value is true, you can set it to false server-wide. You can then set it to true in Channel A. And User B might set it to true as a user setting. If the command is invoked in Channel A, the setting value will be true. If it's invoked in other channels by anyone except User B, it will be false. If it's invoked anywhere by User B, it will be true.
 
 # Creating settings
 
@@ -64,4 +66,55 @@ The settingScope is one of the three values of the SettingsScope enum. Those are
 
 This function, if provided, should retrieve the value of the setting passed in. The userId, channelId, and serverId arguments tell you whose setting value should be retrieved and where. This function can be async.
 
+# Getting and setting settings
+
+The settings object can be accessed via the getSettings() method on the [monochrome instance](https://github.com/mistval/monochrome/wiki/The-monochrome-object). It provides the following functions:
+
+### async getInternalSettingValue(settingUniqueId, serverId, channelId, userId)
+
+Get the internal setting value for a setting uniqueId. Pass in the server ID, channel ID, and user ID where the request originated to get the setting value specific to that context.
+
+### async getUserFacingSettingValue(settingUniqueId, serverId, channelId, userId)
+
+Get the user-facing setting value for a setting uniqueId. Pass in the server ID, channel ID, and user ID where the request originated to get the setting value specific to that context.
+
+### async setServerWideSettingValue(settingUniqueId, serverId, newUserFacingValue, userIsServerAdmin)
+
+Set a setting value server-wide for the given server ID. Any channel specific values for this setting will be overwritten, but user settings will remain in place. This returns a SettingStatus object (described below).
+
+### async setChannelSettingValue(settingUniqueId, serverId, channelId, newUserFacingValue, userIsServerAdmin)
+
+Set a setting value for a specific channel in a server. This returns a SettingStatus object (described below).
+
+### async setUserSettingValue(settingUniqueId, userId, newUserFacingValue)
+
+Set a setting value for a single user. This returns a SettingStatus object (described below).
+
+## SettingStatus
+
+A SettingStatus is returned for attempts to change a setting. It looks like this:
+
+```js
+{
+    accepted: true, // True if the update was accepted, false if rejected.
+    reason: rejectedReason, // A value from the UpdateRejectionReason enum. The reason why the update was rejected. Only present if accepted is false.
+    newUserFacingValue: newUserFacingValue, // Only present if accepted is true.
+    newInternalValue: newInternalValue, // Only present if accepted is true.
+    setting: settingNode, // Only present if a setting was found for the given setting uniqueId.
+    nonExistentUniqueId: settingUniqueId, // Only present if no setting was found for the given setting uniqueId.
+    rejectedUserFacingValue: rejectedUserFacingValue, // Only present if the update was rejected because the new setting value is invalid.
+}
+```
+
+The UpdateRejectionReason enum can be accessed with ```const UpdateRejectionReason = require('monochrome-bot').Settings.UpdateRejectionReason```. Its values are:
+
+```js
+const UpdateRejectionReason = {
+  NOT_ADMIN: 'not admin',
+  INVALID_VALUE: 'invalid value',
+  SETTING_DOES_NOT_EXIST: 'that setting doesn\'t exist',
+  NOT_ALLOWED_IN_SERVER: 'that setting cannot be set per-server',
+  NOT_ALLOWED_IN_CHANNEL: 'that setting cannot be set per-channel',
+  NOT_ALLOWED_FOR_USER: 'that setting cannot be set per-user',
+};
 ```
