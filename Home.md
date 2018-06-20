@@ -1,4 +1,2 @@
-Welcome to the **monochrome** wiki!
-
-The pages below describe how to use monochrome effectively.
+Welcome to the **monochrome** wiki! It's currently under construction.
 
